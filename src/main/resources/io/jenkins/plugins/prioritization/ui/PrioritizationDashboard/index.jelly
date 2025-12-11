@@ -1,0 +1,123 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:l="/lib/layout" xmlns:f="/lib/form">
+  <l:layout title="Job Prioritization Dashboard" permission="${app.ADMINISTER}">
+    <l:side-panel>
+      <st:include page="sidepanel.jelly" it="${app}" optional="true"/>
+    </l:side-panel>
+    <l:main-panel>
+      <h1>Job Prioritization Dashboard</h1>
+      
+      <!-- Queue Statistics -->
+      <div class="section">
+        <h2>Queue Statistics</h2>
+        <j:set var="stats" value="${it.queueStatistics}"/>
+        <table class="jenkins-table">
+          <tr>
+            <th>Queue Size</th>
+            <td>${stats.queueSize}</td>
+          </tr>
+          <tr>
+            <th>Total Executors</th>
+            <td>${stats.totalExecutors}</td>
+          </tr>
+          <tr>
+            <th>Busy Executors</th>
+            <td>${stats.busyExecutors}</td>
+          </tr>
+          <tr>
+            <th>Idle Executors</th>
+            <td>${stats.idleExecutors}</td>
+          </tr>
+          <tr>
+            <th>Capacity Utilization</th>
+            <td>${stats.capacityUtilization * 100}%</td>
+          </tr>
+        </table>
+      </div>
+      
+      <!-- Pending Escalations -->
+      <div class="section">
+        <h2>Pending Escalations</h2>
+        <j:set var="escalations" value="${it.pendingEscalations}"/>
+        <j:choose>
+          <j:when test="${escalations.isEmpty()}">
+            <p>No pending escalations</p>
+          </j:when>
+          <j:otherwise>
+            <table class="jenkins-table sortable">
+              <thead>
+                <tr>
+                  <th>Job</th>
+                  <th>Level</th>
+                  <th>Requested By</th>
+                  <th>Justification</th>
+                  <th>Time</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <j:forEach var="entry" items="${escalations.entrySet()}">
+                  <j:set var="request" value="${entry.value}"/>
+                  <tr>
+                    <td>${request.jobName}</td>
+                    <td>${request.level.displayName}</td>
+                    <td>${request.requestedBy}</td>
+                    <td>${request.justification}</td>
+                    <td>${request.requestTime}</td>
+                    <td>
+                      <form method="post" action="approveEscalation">
+                        <input type="hidden" name="requestId" value="${entry.key}"/>
+                        <input type="text" name="response" placeholder="Approval notes"/>
+                        <button type="submit">Approve</button>
+                      </form>
+                      <form method="post" action="rejectEscalation">
+                        <input type="hidden" name="requestId" value="${entry.key}"/>
+                        <input type="text" name="response" placeholder="Rejection reason"/>
+                        <button type="submit">Reject</button>
+                      </form>
+                    </td>
+                  </tr>
+                </j:forEach>
+              </tbody>
+            </table>
+          </j:otherwise>
+        </j:choose>
+      </div>
+      
+      <!-- Recent Audit Entries -->
+      <div class="section">
+        <h2>Recent Audit Entries</h2>
+        <j:set var="entries" value="${it.recentAuditEntries}"/>
+        <table class="jenkins-table sortable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event Type</th>
+              <th>Job</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <j:forEach var="entry" items="${entries}">
+              <tr>
+                <td>${entry.timestamp}</td>
+                <td>${entry.eventType}</td>
+                <td>${entry.jobName}</td>
+                <td>${entry.description}</td>
+              </tr>
+            </j:forEach>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Metrics Link -->
+      <div class="section">
+        <h2>Metrics</h2>
+        <p>
+          <a href="/prometheus">View Prometheus Metrics</a>
+        </p>
+      </div>
+      
+    </l:main-panel>
+  </l:layout>
+</j:jelly>

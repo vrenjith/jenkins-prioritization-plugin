@@ -1,0 +1,71 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+  <f:section title="Job Prioritization Configuration">
+    
+    <f:entry title="Enable Priority Queues" field="enablePriorityQueues">
+      <f:checkbox/>
+    </f:entry>
+    
+    <f:entry title="Enable Metrics Collection" field="enableMetrics">
+      <f:checkbox/>
+    </f:entry>
+    
+    <f:entry title="Enable Concurrency Limits" field="enableConcurrencyLimits">
+      <f:checkbox/>
+    </f:entry>
+    
+    <f:entry title="Enable Token Bucket Rate Limiting" field="enableTokenBuckets">
+      <f:checkbox/>
+    </f:entry>
+    
+    <f:entry title="Enable Code Change Analysis" field="enableCodeAnalysis">
+      <f:checkbox/>
+    </f:entry>
+    
+    <f:entry title="Enable Audit Logging" field="enableAuditLogging">
+      <f:checkbox/>
+    </f:entry>
+    
+  </f:section>
+  
+  <f:section title="Concurrency Settings">
+    
+    <f:entry title="Max Concurrent Builds per Repository" field="maxConcurrentBuildsPerRepo">
+      <f:number default="3" min="1" max="100"/>
+    </f:entry>
+    
+    <f:entry title="Max Concurrent Builds per Branch" field="maxConcurrentBuildsPerBranch">
+      <f:number default="1" min="1" max="10"/>
+    </f:entry>
+    
+    <f:entry title="Reserved Slots for P0 Jobs" field="reservedSlotsForP0">
+      <f:number default="2" min="0" max="10"/>
+    </f:entry>
+    
+  </f:section>
+  
+  <f:section title="Rate Limiting Settings">
+    
+    <f:entry title="Tokens per Team per Hour" field="tokensPerTeamPerHour">
+      <f:number default="50" min="1" max="1000"/>
+    </f:entry>
+    
+    <f:entry title="Tokens per Repository per Hour" field="tokensPerRepoPerHour">
+      <f:number default="20" min="1" max="500"/>
+    </f:entry>
+    
+  </f:section>
+  
+  <f:section title="Capacity Management">
+    
+    <f:entry title="Capacity Saturation Threshold" field="capacitySaturationThreshold">
+      <f:number default="0.85" min="0.1" max="1.0" step="0.05"/>
+    </f:entry>
+    
+    <f:entry title="Short Job Threshold (seconds)" field="shortJobThresholdSeconds">
+      <f:number default="300" min="30" max="3600"/>
+    </f:entry>
+    
+  </f:section>
+  
+</j:jelly>

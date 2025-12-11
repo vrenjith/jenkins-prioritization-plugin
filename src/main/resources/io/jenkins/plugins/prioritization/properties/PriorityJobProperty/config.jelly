@@ -1,0 +1,25 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+  <f:section title="Priority Configuration">
+    
+    <f:entry title="Job Priority" field="priority">
+      <f:enum>
+        <option value="P0_CRITICAL">P0 - Critical (CTO escalation)</option>
+        <option value="P1_HIGH">P1 - High (Production issues)</option>
+        <option value="P2_NORMAL" selected="selected">P2 - Normal (Regular builds)</option>
+        <option value="P3_LOW">P3 - Low (Doc/minor changes)</option>
+        <option value="P4_BACKGROUND">P4 - Background (Non-urgent)</option>
+      </f:enum>
+    </f:entry>
+    
+    <f:entry title="Team" field="team" description="Team name for rate limiting and metrics">
+      <f:textbox/>
+    </f:entry>
+    
+    <f:entry title="Allow Escalation" field="allowEscalation" 
+             description="Allow this job to be escalated to higher priority">
+      <f:checkbox/>
+    </f:entry>
+    
+  </f:section>
+</j:jelly>
